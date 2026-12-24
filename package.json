@@ -1,0 +1,40 @@
+{
+  "name": "mcp-surface-diff",
+  "version": "0.1.0",
+  "description": "Compare two MCP server capability snapshots to catch breaking tool, prompt, and resource contract changes before release.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "mcp-surface-diff": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "diff",
+    "compatibility",
+    "schema",
+    "ci",
+    "breaking-changes"
+  ],
+  "author": "go165",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

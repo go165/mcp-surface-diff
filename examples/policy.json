@@ -1,0 +1,12 @@
+{
+  "failOnUnknown": true,
+  "allowProtocolVersionChange": false,
+  "waivers": [
+    {
+      "rule": "tool-removed",
+      "pointer": "/tools/legacy_export",
+      "expiresAt": "2027-06-01",
+      "reason": "Deprecated in v1.9 and scheduled for removal"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - name: Verify offline compare example exits 1 on breaking changes
+        run: |
+          set +e
+          node dist/cli.js compare examples/v1.json examples/v2.json --format markdown
+          status=$?
+          set -e
+          if [ "$status" -ne 1 ]; then
+            echo "Expected exit code 1, got $status"
+            exit 1
+          fi
